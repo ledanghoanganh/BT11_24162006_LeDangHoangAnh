@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cổng nhân viên hỗ trợ</title>
+<link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+	<div class="topbar">
+		<b>TechShop · Cổng nhân viên hỗ trợ</b>
+		<div>
+			<span id="ws-badge" class="badge off">WebSocket: Đã ngắt kết nối</span>
+			<a th:href="@{/}" target="_blank">Trang khách hàng</a>
+			<a th:href="@{/h2-console}" target="_blank">H2 Console</a>
+		</div>
+	</div>
+
+	<div class="dash">
+		<div class="box">
+			<h3>Trạng thái trực</h3>
+			<div class="metrics">
+				<div class="metric"><b id="m-online">0</b><span>NV online</span></div>
+				<div class="metric"><b id="m-available">0</b><span>NV rảnh</span></div>
+				<div class="metric"><b id="m-waiting">0</b><span>Khách chờ</span></div>
+				<div class="metric"><b id="m-active">0</b><span>Đang chat</span></div>
+			</div>
+
+			<div id="login-area">
+				<input id="staff-name" class="field" style="width:100%" placeholder="Tên nhân viên" maxlength="50">
+				<div class="row"><button id="btn-online" class="btn green">Bắt đầu trực (Online)</button></div>
+			</div>
+			<div id="online-area" class="hidden">
+				<p id="staff-status">Đang trực - chờ khách hàng...</p>
+				<button id="btn-offline" class="btn gray">Ngừng trực (Offline)</button>
+			</div>
+
+			<div id="incoming" class="alert-card hidden">
+				<b>🔔 Yêu cầu hỗ trợ mới</b>
+				<p id="incoming-text"></p>
+				<div class="row">
+					<button id="btn-accept" class="btn green">Chấp nhận</button>
+					<button id="btn-decline" class="btn danger">Từ chối</button>
+				</div>
+			</div>
+
+			<div id="chat-area" class="hidden">
+				<h3>Đang trò chuyện với <span id="chat-customer"></span></h3>
+				<div class="staff-chat">
+					<div id="chat-body" class="chat-body"></div>
+					<div class="chat-footer">
+						<input id="msg-input" placeholder="Nhập tin nhắn..." autocomplete="off">
+						<button id="btn-send" class="btn">Gửi</button>
+					</div>
+				</div>
+				<div class="row"><button id="btn-end" class="btn danger">Kết thúc cuộc trò chuyện</button></div>
+			</div>
+		</div>
+
+		<div class="box">
+			<h3>Lịch sử chat (H2 Database)</h3>
+			<button id="btn-refresh" class="btn gray" style="margin-bottom:10px">Làm mới</button>
+			<div id="history" class="history-list"></div>
+			<div id="history-detail" class="history-detail hidden"></div>
+		</div>
+	</div>
+
+	<script src="https://cdn.jsdelivr.net/npm/sockjs-client@1.6.1/dist/sockjs.min.js"></script>
+	<script src="https://cdn.jsdelivr.net/npm/stompjs@2.3.3/lib/stomp.min.js"></script>
+	<script th:src="@{/js/staff-dashboard.js}"></script>
+</body>
+</html>

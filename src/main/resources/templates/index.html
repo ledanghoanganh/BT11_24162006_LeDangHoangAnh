@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TechShop - Cửa hàng công nghệ</title>
+<link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+	<header class="navbar">
+		<div class="logo">TechShop</div>
+		<nav>
+			<a href="#">Trang chủ</a> <a href="#">Sản phẩm</a> <a href="#">Khuyến mãi</a>
+			<a th:href="@{/staff}" target="_blank">Cổng nhân viên</a>
+		</nav>
+	</header>
+
+	<section class="hero">
+		<img th:src="@{/images/hero-banner.svg}" alt="Banner TechShop">
+	</section>
+
+	<section class="section">
+		<h2>Sản phẩm nổi bật</h2>
+		<div class="products">
+			<div class="card"><img th:src="@{/images/product-laptop.svg}" alt="Laptop"><div class="info"><h3>Laptop Pro 14</h3><div class="price">24.990.000đ</div></div></div>
+			<div class="card"><img th:src="@{/images/product-phone.svg}" alt="Điện thoại"><div class="info"><h3>Smartphone X</h3><div class="price">14.490.000đ</div></div></div>
+			<div class="card"><img th:src="@{/images/product-headphone.svg}" alt="Tai nghe"><div class="info"><h3>Tai nghe Wireless</h3><div class="price">2.190.000đ</div></div></div>
+		</div>
+	</section>
+
+	<section class="section">
+		<div class="features">
+			<div class="feature"><b>Chính hãng 100%</b><p>Bảo hành toàn quốc</p></div>
+			<div class="feature"><b>Giao nhanh 2h</b><p>Nội thành miễn phí</p></div>
+			<div class="feature"><b>Đổi trả 30 ngày</b><p>Lỗi là đổi mới</p></div>
+			<div class="feature"><b>Hỗ trợ trực tuyến</b><p>Chat cùng nhân viên</p></div>
+		</div>
+	</section>
+
+	<footer>&copy; 2026 TechShop - Bài tập 11: WebSocket + Spring Boot</footer>
+
+	<!-- Chat widget -->
+	<button id="chat-launcher">💬 Chat với nhân viên</button>
+	<div id="chat-box">
+		<div class="chat-header">
+			<div>
+				<div class="title">Hỗ trợ khách hàng</div>
+				<span id="ws-badge" class="badge off">WebSocket: Đã ngắt kết nối</span>
+			</div>
+			<button class="icon-btn" id="chat-close" title="Thu nhỏ">&minus;</button>
+		</div>
+
+		<!-- Man hinh nhap ten -->
+		<div id="view-start" class="panel">
+			<p>Xin chào! Nhập tên của bạn để được kết nối với nhân viên hỗ trợ.</p>
+			<input id="customer-name" class="field" placeholder="Tên của bạn" maxlength="50">
+			<button id="btn-connect" class="btn">Kết nối với nhân viên</button>
+		</div>
+
+		<!-- Man hinh cho -->
+		<div id="view-waiting" class="panel hidden">
+			<div class="spinner"></div>
+			<div id="waiting-text" style="text-align:center">Đang tìm nhân viên...</div>
+			<div class="countdown" id="countdown">0s</div>
+			<button id="btn-cancel" class="btn gray">Hủy yêu cầu</button>
+		</div>
+
+		<!-- Man hinh chat -->
+		<div id="chat-body" class="chat-body hidden"></div>
+		<div id="chat-footer" class="chat-footer hidden">
+			<input id="msg-input" placeholder="Nhập tin nhắn..." autocomplete="off" disabled>
+			<button id="btn-send" class="btn" disabled>Gửi</button>
+			<button id="btn-end" class="btn danger" title="Kết thúc chat" disabled>Kết thúc</button>
+		</div>
+		<div id="view-ended" class="panel hidden">
+			<button id="btn-reconnect" class="btn">Kết nối lại</button>
+		</div>
+	</div>
+
+	<script src="https://cdn.jsdelivr.net/npm/sockjs-client@1.6.1/dist/sockjs.min.js"></script>
+	<script src="https://cdn.jsdelivr.net/npm/stompjs@2.3.3/lib/stomp.min.js"></script>
+	<script th:src="@{/js/customer-chat.js}"></script>
+</body>
+</html>
