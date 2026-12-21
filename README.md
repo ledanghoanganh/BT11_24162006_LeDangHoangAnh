@@ -38,6 +38,14 @@ sequenceDiagram
 
 Trường hợp **không có nhân viên** (hoặc không ai nhận) trong `app.chat.wait-timeout-seconds` giây → server gửi `TIMEOUT` kèm lời hẹn *"quay lại sau khoảng 30 phút – 1 giờ"* và client tự ngắt WebSocket.
 
+### Hàng đợi điều phối nhiều nhân viên & nhiều khách hàng
+
+- **Không chen ngang phòng đang chat:** Nhân viên đang trong cuộc trò chuyện (`ACTIVE`) không nhận thêm yêu cầu mới cho đến khi kết thúc.
+- **Điều phối FIFO & `declinedStaffIds`:** Khi có nhiều nhân viên (NV1, NV2) và nhiều khách (KH1, KH2, KH3), nếu NV1 từ chối KH1 thì:
+  - KH1 không bị hủy oan mà giữ nguyên vị trí đầu hàng đợi chờ NV2 rảnh (khi NV2 chưa từ chối KH1).
+  - NV1 ngay lập tức được đôn **KH3** lên thay thế (bỏ qua các khách mà NV1 đã từ chối).
+  - Chỉ khi **tất cả** nhân viên đang online đều từ chối cùng một khách, khách đó mới bị đẩy xuống cuối hàng đợi và chờ đến khi hết `timeout` (hoặc có nhân viên mới online kịp lúc).
+
 ### STOMP destinations
 
 | Hướng | Destination | Ý nghĩa |
@@ -88,6 +96,7 @@ Yêu cầu JDK 21. Mở:
 1. **Chat bình thường**: mở `/staff`, nhập tên, bấm *Bắt đầu trực*. Mở `/` ở tab khác, bấm *Chat với nhân viên*, nhập tên → nhân viên thấy thông báo → *Chấp nhận* → nhắn qua lại → bấm *Kết thúc* → badge chuyển "Đã ngắt kết nối".
 2. **Không có nhân viên**: chỉ mở trang khách, bấm chat → đếm ngược 20 giây → hiện thông báo quay lại sau 30 phút – 1 giờ.
 3. **Nhân viên online kịp lúc**: khách bấm chat trước, trong lúc đang đếm ngược mới mở `/staff` và online → nhân viên nhận ngay yêu cầu đang chờ.
+4. **Nhiều nhân viên & nhiều khách hàng**: mở 2 tab `/staff` (NV1, NV2) và 3 tab `/` (KH1, KH2, KH3) → NV1 từ chối KH1 sẽ tự động đôn KH3 lên cho NV1, còn KH1 giữ vị trí chờ NV2 rảnh.
 
 Thời gian chờ chỉnh trong `application.properties` (`app.chat.wait-timeout-seconds`).
 
@@ -96,16 +105,3 @@ Thời gian chờ chỉnh trong `application.properties` (`app.chat.wait-timeout
 ```bash
 ./mvnw test
 ```
-
-## 5. Nộp bài lên GitHub
-
-```bash
-git init
-git add .
-git commit -m "Bai tap 11 - WebSocket chat ho tro khach hang"
-git branch -M main
-git remote add origin https://github.com/<tai-khoan>/<ten-repo>.git
-git push -u origin main
-```
-
-Sau đó nộp link repository lên UTEXLMS.
